@@ -1,4 +1,4 @@
-package com.nikkolesnikov.rosselhoz_case.ui.theme
+package com.nikkolesnikov.rosselhoz_case.feature.ui.theme
 
 import androidx.compose.ui.graphics.Color
 

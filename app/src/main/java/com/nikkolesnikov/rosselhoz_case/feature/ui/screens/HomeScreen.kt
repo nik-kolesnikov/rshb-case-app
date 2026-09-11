@@ -1,4 +1,4 @@
-package com.nikkolesnikov.rosselhoz_case.ui.screens
+package com.nikkolesnikov.rosselhoz_case.feature.ui.screens
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize

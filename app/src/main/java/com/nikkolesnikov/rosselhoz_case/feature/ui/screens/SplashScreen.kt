@@ -1,6 +1,7 @@
-package com.nikkolesnikov.rosselhoz_case.ui.screens
+package com.nikkolesnikov.rosselhoz_case.feature.ui.screens
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -12,6 +13,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -28,12 +31,11 @@ fun SplashScreen(onTimeout: () -> Unit) {
         onTimeout()
     }
 
-    Box(
-        modifier = Modifier
-            .fillMaxSize(),
-            //TODO: .background(/* цвет/градиент РСХБ */),
-        contentAlignment = Alignment.Center
-    ) {
+    val rshbGradient = Brush.linearGradient(colors = listOf(Color(0xFF248341), Color(0xFFFFCA08)))
+    Box(modifier = Modifier
+        .fillMaxSize()
+        .background(rshbGradient),
+        contentAlignment = Alignment.Center) {
         Image(
             painter = painterResource(R.drawable.rshb_logo_transparent),
             contentDescription = null,

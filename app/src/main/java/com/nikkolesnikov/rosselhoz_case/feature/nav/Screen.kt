@@ -1,4 +1,4 @@
-package com.nikkolesnikov.rosselhoz_case.utils.nav
+package com.nikkolesnikov.rosselhoz_case.feature.nav
 
 import androidx.navigation3.runtime.NavKey
 import kotlinx.serialization.Serializable

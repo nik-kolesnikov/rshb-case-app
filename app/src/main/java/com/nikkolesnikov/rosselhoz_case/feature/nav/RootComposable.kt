@@ -1,4 +1,4 @@
-package com.nikkolesnikov.rosselhoz_case.utils.nav
+package com.nikkolesnikov.rosselhoz_case.feature.nav
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -7,8 +7,8 @@ import androidx.compose.ui.Modifier
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
-import com.nikkolesnikov.rosselhoz_case.ui.screens.HomeScreen
-import com.nikkolesnikov.rosselhoz_case.ui.screens.SplashScreen
+import com.nikkolesnikov.rosselhoz_case.feature.ui.screens.HomeScreen
+import com.nikkolesnikov.rosselhoz_case.feature.ui.screens.SplashScreen
 
 @Composable
 fun RootComposable() {
