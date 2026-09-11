@@ -7,8 +7,8 @@ import androidx.compose.ui.Modifier
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
-import com.nikkolesnikov.rosselhoz_case.feature.ui.screens.HomeScreen
-import com.nikkolesnikov.rosselhoz_case.feature.ui.screens.SplashScreen
+import com.nikkolesnikov.rosselhoz_case.feature.ui.screens.main.HomeScreen
+import com.nikkolesnikov.rosselhoz_case.feature.ui.screens.main.SplashScreen
 
 @Composable
 fun RootComposable() {

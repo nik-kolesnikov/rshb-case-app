@@ -1,4 +1,4 @@
-package com.nikkolesnikov.rosselhoz_case.feature.ui.screens
+package com.nikkolesnikov.rosselhoz_case.feature.ui.screens.main
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background

@@ -63,7 +63,7 @@ class MockGameRepositoryImpl: GameRepository {
                     name = "60 минут бесплатных поездок",
                     description = "Катайтесь на самокатах бесплатно первую половину часа. Активируйте в приложении",
                     partner = Partner.Whoosh,
-                    promoCode = "PROMOID9WHOOSH",
+                    promoCode = "PROMOID8WHOOSH",
                 ),
                 Reward(
                     id = 9,
