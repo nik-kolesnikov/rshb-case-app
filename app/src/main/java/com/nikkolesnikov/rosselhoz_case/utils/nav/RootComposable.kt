@@ -8,10 +8,11 @@ import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import com.nikkolesnikov.rosselhoz_case.ui.screens.HomeScreen
+import com.nikkolesnikov.rosselhoz_case.ui.screens.SplashScreen
 
 @Composable
 fun RootComposable() {
-    val backStack = rememberNavBackStack(Screen.HomeScreen)
+    val backStack = rememberNavBackStack(Screen.SplashScreen)
     val currentDestination = backStack.lastOrNull()
 
     Box(
@@ -23,6 +24,15 @@ fun RootComposable() {
             backStack = backStack,
             onBack = { backStack.removeLastOrNull() },
             entryProvider = entryProvider {
+                entry<Screen.SplashScreen> {
+                    SplashScreen(
+                        onTimeout = {
+                            backStack.removeLastOrNull()
+                            backStack.add(Screen.HomeScreen)
+                        }
+                    )
+                }
+
                 entry<Screen.HomeScreen> {
                     HomeScreen()
                 }
