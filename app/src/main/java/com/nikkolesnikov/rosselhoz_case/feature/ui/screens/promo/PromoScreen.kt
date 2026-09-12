@@ -36,6 +36,8 @@ import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.nikkolesnikov.rosselhoz_case.domain.Reward
 import com.nikkolesnikov.rosselhoz_case.feature.ui.utils.logoRes
@@ -50,6 +52,11 @@ fun PromoScreen(
     val context = LocalContext.current
 
     Box(modifier = Modifier.fillMaxSize()) {
+        CongratsText(
+            visible = scratched,
+            modifier = Modifier.align(Alignment.TopCenter).padding(top = 150.dp)
+        )
+
         Surface(
             shape = RoundedCornerShape(12.dp),
             color = Color.White,
@@ -72,8 +79,16 @@ fun PromoScreen(
                         .widthIn(max = 140.dp)
                 )
 
-                Text(reward.name, style = MaterialTheme.typography.titleMedium)
-                Text(reward.description, style = MaterialTheme.typography.bodySmall)
+                Text(reward.name,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.SemiBold,
+                    textAlign = TextAlign.Center
+                )
+                Text(reward.description,
+                    style = MaterialTheme.typography.bodySmall,
+                    fontWeight = FontWeight.Medium,
+                    textAlign = TextAlign.Center
+                )
 
                 Spacer(Modifier.height(16.dp))
 
@@ -85,10 +100,9 @@ fun PromoScreen(
                         Text(reward.promoCode, style = MaterialTheme.typography.headlineSmall)
                     }
 
-                    ScratchOverlay(
-                        visible = !scratched,
-                        onScratch = { scratched = true },
-                        modifier = Modifier.fillMaxSize()
+                    ScratchCard(
+                        promoCode = reward.promoCode,
+                        onRevealed = { scratched = true }
                     )
                 }
 

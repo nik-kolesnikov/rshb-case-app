@@ -1,5 +1,11 @@
 package com.nikkolesnikov.rosselhoz_case.feature.ui.screens.promo
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.slideInVertically
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectDragGestures
@@ -31,6 +37,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 
 @Composable
@@ -60,9 +67,10 @@ fun ScratchCard(
         ) {
             Text(
                 text = promoCode,
-                style = MaterialTheme.typography.headlineMedium,
+                style = MaterialTheme.typography.titleLarge,
                 color = Color.White,
-                fontWeight = FontWeight.Bold
+                fontWeight = FontWeight.Bold,
+                textAlign = TextAlign.Center
             )
         }
 
@@ -73,6 +81,7 @@ fun ScratchCard(
                 .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
                 .pointerInput(Unit) {
                     detectDragGestures { change, _ ->
+                        change.consume() // добавь тоже — иначе родитель может перехватить жест
                         val point = change.position
                         if (scratchPath.isEmpty) {
                             scratchPath.moveTo(point.x, point.y)
@@ -88,10 +97,10 @@ fun ScratchCard(
                     }
                 }
         ) {
-            drawRect(color = Color(0xFFB0B0B0)) // защитный слой
-            drawContext.canvas.nativeCanvas.apply {
-                // рисуем "прозрачные полосы" по пути пальца
-            }
+            @Suppress("UNUSED_EXPRESSION")
+            pathVersion
+
+            drawRect(color = Color(0xFFB0B0B0))
             drawPath(
                 path = scratchPath,
                 color = Color.Transparent,
@@ -99,5 +108,32 @@ fun ScratchCard(
                 blendMode = BlendMode.Clear
             )
         }
+    }
+}
+
+@Composable
+fun CongratsText(
+    visible: Boolean,
+    modifier: Modifier = Modifier
+) {
+    AnimatedVisibility(
+        visible = visible,
+        enter = slideInVertically(
+            initialOffsetY = { -it },
+            animationSpec = spring(
+                dampingRatio = Spring.DampingRatioMediumBouncy,
+                stiffness = Spring.StiffnessLow
+            )
+        ) + fadeIn(tween(400)),
+        modifier = modifier
+    ) {
+        Text(
+            text = "Поздравляем! 🎉",
+            style = MaterialTheme.typography.headlineMedium,
+            fontWeight = FontWeight.Bold,
+            color = Color.White,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth()
+        )
     }
 }
