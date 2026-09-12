@@ -86,7 +86,6 @@ fun HomeScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(backgroundGradient)
     ) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -131,22 +130,6 @@ fun HomeScreen(
                 )
         )
 
-        /* Button(
-            onClick = onStartClick,
-            colors = ButtonDefaults.buttonColors(
-                containerColor = Color(0xFF1F6E36),
-                contentColor = Color.White
-            ),
-            shape = RoundedCornerShape(18.dp),
-
-        ) {
-            Text(
-                text = "Начать",
-                style = MaterialTheme.typography.titleMedium,
-                modifier = Modifier.padding(horizontal = 18.dp, vertical = 4.dp)
-            )
-        }
-         */
         Surface(
             onClick = onStartClick,
             shape = RoundedCornerShape(28.dp),

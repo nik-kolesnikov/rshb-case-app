@@ -13,7 +13,7 @@ sealed interface Screen: NavKey {
     data object HomeScreen: Screen
 
     @Serializable
-    data object ActionScreen: Screen
+    data object GameScreen: Screen
 
     @Serializable
     data object PromoScreen: Screen
