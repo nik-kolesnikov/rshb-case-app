@@ -52,6 +52,7 @@ class GameViewModel(
             _navEvent.send(GameNavEvent.NavigateToPromo(reward))
         }
     }
+
 }
 
 sealed interface GameNavEvent {

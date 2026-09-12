@@ -7,12 +7,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import com.nikkolesnikov.rosselhoz_case.feature.ui.screens.game.GameScreen
 import com.nikkolesnikov.rosselhoz_case.feature.ui.screens.main.HomeScreen
 import com.nikkolesnikov.rosselhoz_case.feature.ui.screens.main.SplashScreen
+import com.nikkolesnikov.rosselhoz_case.feature.ui.screens.promo.PromoScreen
 
 @Composable
 fun RootComposable() {
@@ -33,6 +35,9 @@ fun RootComposable() {
         NavDisplay(
             backStack = backStack,
             onBack = { backStack.removeLastOrNull() },
+            entryDecorators = listOf(
+                rememberViewModelStoreNavEntryDecorator(),
+            ),
             entryProvider = entryProvider {
                 entry<Screen.SplashScreen> {
                     SplashScreen(
@@ -52,12 +57,21 @@ fun RootComposable() {
 
                 entry<Screen.GameScreen> {
                     GameScreen(
-                        onNavigateToPromo = { reward -> println(reward.id) }
+                        onNavigateToPromo = { reward ->
+                            backStack.removeLastOrNull()
+                            backStack.add(Screen.PromoScreen(reward))
+                        }
                     )
                 }
 
-                entry<Screen.PromoScreen> {
-                    // PromoScreen
+                entry<Screen.PromoScreen> { screen ->
+                    PromoScreen(
+                        onNavigateToHome = {
+                            backStack.removeLastOrNull()
+                            backStack.add(Screen.HomeScreen)
+                        },
+                        reward = screen.reward
+                    )
                 }
             }
         )

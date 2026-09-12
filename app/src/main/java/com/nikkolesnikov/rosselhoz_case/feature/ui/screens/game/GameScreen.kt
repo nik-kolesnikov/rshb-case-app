@@ -70,7 +70,7 @@ fun GameScreen(
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(horizontal = 20.dp, vertical = 60.dp)
+                    .padding(horizontal = 20.dp, vertical = 120.dp)
             ) {
                 AnimatedVisibility(
                     visible = screenVisible && currentState.revealedIndex == null,

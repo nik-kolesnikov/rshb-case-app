@@ -1,6 +1,7 @@
 package com.nikkolesnikov.rosselhoz_case.feature.nav
 
 import androidx.navigation3.runtime.NavKey
+import com.nikkolesnikov.rosselhoz_case.domain.Reward
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -16,5 +17,5 @@ sealed interface Screen: NavKey {
     data object GameScreen: Screen
 
     @Serializable
-    data object PromoScreen: Screen
+    data class PromoScreen(val reward: Reward): Screen
 }

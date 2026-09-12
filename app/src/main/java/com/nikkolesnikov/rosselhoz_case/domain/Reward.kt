@@ -1,5 +1,8 @@
 package com.nikkolesnikov.rosselhoz_case.domain
 
+import kotlinx.serialization.Serializable
+
+@Serializable
 data class Reward(
     val id: Int,
     val name: String,
@@ -8,12 +11,12 @@ data class Reward(
     val promoCode: String
 )
 
+@Serializable
 enum class Partner(
-    val partnerName: String
 ) {
-    TPU("Томский Политех"),
-    YandexPlus("Плюс от Яндекса"),
-    VkMusic("VK Музыка"),
-    Paket("Пакет от Х5"),
-    Whoosh("Whoosh")
+    TPU(),
+    YandexPlus(),
+    VkMusic(),
+    Paket(),
+    Whoosh()
 }
