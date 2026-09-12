@@ -34,7 +34,7 @@ fun RootComposable() {
                 }
 
                 entry<Screen.HomeScreen> {
-                    HomeScreen()
+                    HomeScreen {}
                 }
 
                 entry<Screen.ActionScreen> {
