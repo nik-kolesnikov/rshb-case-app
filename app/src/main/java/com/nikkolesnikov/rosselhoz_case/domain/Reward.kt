@@ -12,8 +12,7 @@ data class Reward(
 )
 
 @Serializable
-enum class Partner(
-) {
+enum class Partner {
     TPU(),
     YandexPlus(),
     VkMusic(),

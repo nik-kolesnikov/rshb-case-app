@@ -2,12 +2,7 @@ package com.nikkolesnikov.rosselhoz_case.feature.ui.screens.promo
 
 import android.widget.Toast
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
-import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -30,7 +25,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
@@ -146,23 +140,3 @@ fun PromoScreen(
     }
 }
 
-@Composable
-private fun ScratchOverlay(visible: Boolean, onScratch: () -> Unit, modifier: Modifier = Modifier) {
-    AnimatedVisibility(
-        visible = visible,
-        exit = fadeOut(tween(500)) + scaleOut(tween(500)),
-        modifier = modifier
-    ) {
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(Color.Gray, RoundedCornerShape(12.dp))
-                .pointerInput(Unit) {
-                    detectDragGestures { _, _ -> onScratch() }
-                },
-            contentAlignment = Alignment.Center
-        ) {
-            Text("Проведи пальцем", color = Color.White)
-        }
-    }
-}

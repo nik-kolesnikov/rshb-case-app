@@ -76,13 +76,6 @@ fun HomeScreen(
         label = "buttonOffsetY"
     )
 
-    val backgroundGradient = Brush.linearGradient(
-        colors = listOf(
-            Color(0xFF248341),
-            Color(0xFFFFCA08)
-        )
-    )
-
     Box(
         modifier = Modifier
             .fillMaxSize()
